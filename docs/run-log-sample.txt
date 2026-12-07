@@ -1,0 +1,22 @@
+
+=== run #1  now=2026-12-06T03:00:00+00:00  (Asia/Shanghai 11:00) ===
+2026-12-07 22:25:32,188 INFO  app.service org=00000000-0000-0000-0000-000000000001 pool config recycle_days=7 warn_days=5 reclaim_block_days=15
+stats={'scanned': 3, 'warned': 1, 'recycled': 1, 'batches': 1, 'skipped': 0, 'notified': 3, 'notify_failed': 0}
+
+=== run #2  now=2026-12-06T03:15:00+00:00 (idempotency check) ===
+2026-12-07 22:25:32,258 INFO  app.service org=00000000-0000-0000-0000-000000000001 pool config recycle_days=7 warn_days=5 reclaim_block_days=15
+stats={'scanned': 2, 'warned': 0, 'recycled': 0, 'batches': 1, 'skipped': 0, 'notified': 0, 'notify_failed': 0}
+
+=== notifications delivered (run #1 + #2, no duplicates) ===
+  -> kim: 2 天后将回收，请尽快跟进：A-会员企业（5.1 天未跟进）
+  -> kim: 线索已回收至公海：B-会员企业（7.05 天未跟进）
+  -> lee: kim 的线索被回收：B-会员企业（7.05 天未跟进）
+
+=== lead state after two runs ===
+  A-会员企业（5.1 天未跟进） | new | kim | owned | 0 | -
+  B-会员企业（7.05 天未跟进） | new | - | public | 1 | 2026-12-21 11:00:00+08
+  C-会员企业（contracting 30 天） | contracting | kim | owned | 0 | -
+  D-会员企业（重新跟进 1 天前） | new | kim | owned | 0 | -
+
+=== ownership log ===
+  recycle from=kim to=- at=2026-12-06T11:00:00+08:00

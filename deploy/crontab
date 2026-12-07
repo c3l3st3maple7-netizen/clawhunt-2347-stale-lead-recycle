@@ -1,0 +1,9 @@
+# /etc/cron.d/recycle-stale-leads
+# Hourly at minute 5 in Asia/Shanghai. The job itself is timezone-independent
+# (it compares UTC instants and derives cycle keys in Asia/Shanghai), but the
+# schedule is pinned so operators read the same clock as the business.
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+TZ=Asia/Shanghai
+DATABASE_URL=postgresql+psycopg://APP_USER:APP_PASSWORD@10.0.0.11:5432/crm
+5 * * * * app /usr/local/bin/python -m scripts.run_job >> /var/log/recycle-stale-leads.log 2>&1
