@@ -40,7 +40,7 @@ def _lead(name: str, *, stage: str = "new", owner: str = "kim", assigned: float,
 def main() -> int:
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s %(levelname)-5s %(name)s %(message)s",
+        format="%(levelname)-5s %(name)s %(message)s",
         stream=sys.stdout,
         force=True,
     )
@@ -71,11 +71,14 @@ def main() -> int:
         session.commit()
 
         notifier = NotifyStub()
-        print(f"\n=== run #1  now={NOW.isoformat()}  (Asia/Shanghai 11:00) ===")
+        print("seeded 4 fictional leads: 5.1d stale, 7.05d stale, contracting (never recycled),")
+        print("and one re-followed 1 day ago; eligible targets for this job = 3")
+        print(f"\n=== run #1 (hourly cron tick, 11:00 Asia/Shanghai)  now={NOW.isoformat()} ===")
         first = run(session, NOW, notifier=notifier)
         print(f"stats={first}")
-        print(f"\n=== run #2  now={(NOW + dt.timedelta(minutes=15)).isoformat()} (idempotency check) ===")
-        second = run(session, NOW + dt.timedelta(minutes=15), notifier=notifier)
+        next_tick = NOW + dt.timedelta(hours=1)
+        print(f"\n=== run #2 (next hourly cron tick, 12:00 Asia/Shanghai)  now={next_tick.isoformat()} ===")
+        second = run(session, next_tick, notifier=notifier)
         print(f"stats={second}")
 
         print("\n=== notifications delivered (run #1 + #2, no duplicates) ===")

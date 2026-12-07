@@ -131,13 +131,17 @@ python -m scripts.run_job               # 生产入口（每小时由 cron 调�
 `docs/run-log-sample.txt`（由 `python -m scripts.demo` 实际运行生成，冻结 now=2026-12-06T03:00Z）：
 
 ```
-=== run #1  now=2026-12-06T03:00:00+00:00  (Asia/Shanghai 11:00) ===
+=== run #1 (hourly cron tick, 11:00 Asia/Shanghai)  now=2026-12-06T03:00:00+00:00 ===
 INFO  app.service org=...0001 pool config recycle_days=7 warn_days=5 reclaim_block_days=15
 stats={'scanned': 3, 'warned': 1, 'recycled': 1, 'batches': 1, 'skipped': 0, 'notified': 3, 'notify_failed': 0}
 
-=== run #2  now=2026-12-06T03:15:00+00:00 (idempotency check) ===
+=== run #2 (next hourly cron tick, 12:00 Asia/Shanghai)  now=2026-12-06T04:00:00+00:00 ===
 stats={'scanned': 2, 'warned': 0, 'recycled': 0, 'batches': 1, 'skipped': 0, 'notified': 0, 'notify_failed': 0}
 ```
+
+两次运行对应相邻的两个整点（上海 11:00 → 12:00），即 cron 的每小时一次；第二次没有任何新增回收或提醒，
+即幂等性的直观证据。`docs/run-log-sample.txt` 还包含通知清单、两次运行后的线索状态（含 contracting 未被回收、
+`reclaim_blocked_until` 恰好为回收时刻 +15 天）与归属日志。
 
 ## 测试
 
